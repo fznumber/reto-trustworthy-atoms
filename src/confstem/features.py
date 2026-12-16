@@ -131,18 +131,29 @@ def stability_features(image, predict, sigma_hat, tolerance=2.0, seed=0, **panel
 
 
 def image_features(image, predict=None, seed=0):
-    """Vector de features por imagen (dict), sin ground truth."""
+    """Vector de features por imagen (dict), sin ground truth.
+
+    Las features de intensidad se computan sobre la imagen escalada a su
+    rango percentil [1, 99] (la misma normalizacion que hace el detector
+    internamente): asi son invariantes a las unidades de conteo, que
+    difieren entre el sintetico (orden 1) y el experimental (orden 10^3).
+    """
     image = np.asarray(image, dtype=float)
-    sigma_hat, rho_hat_x = noise_stats(image)
+    lo, hi = np.percentile(image, [1, 99])
+    scaled = (image - lo) / max(hi - lo, 1e-12)
+    sigma_hat, rho_hat_x = noise_stats(scaled)
     # Contraste de picos: percentil 99.5 - percentil 50 sobre el high-pass.
-    high = image - gaussian_filter(image, 2.0)
+    high = scaled - gaussian_filter(scaled, 2.0)
     peak_contrast = float(np.percentile(high, 99.5) - np.median(high))
     feats = {
         "sigma_hat": sigma_hat,
         "rho_hat_x": rho_hat_x,
         "peak_contrast": peak_contrast,
     }
-    feats.update(stability_features(image, predict, sigma_hat, seed=seed))
+    # El detector ya escala internamente; pasamos la imagen cruda para que
+    # el panel de vistas y su sigma_hat (calculado sobre scaled) coexistan:
+    # usamos scaled en todo para que las vistas midan la misma cosa.
+    feats.update(stability_features(scaled, predict, sigma_hat, seed=seed))
     return feats
 
 

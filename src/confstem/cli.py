@@ -168,6 +168,14 @@ def cmd_predict(args):
     return 0
 
 
+def cmd_plot(args):
+    from .plots import main_report
+
+    for p in main_report(args.report, args.features, args.out_dir):
+        print(p)
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="confstem", description="Confianza conformal STEM")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -190,6 +198,12 @@ def main(argv=None):
     p.add_argument("--prepared", required=True)
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_predict)
+
+    p = sub.add_parser("plot", help="Figuras de riesgo-cobertura y score")
+    p.add_argument("--report", default="outputs/confstem/report.json")
+    p.add_argument("--features", default="outputs/confstem/features.csv")
+    p.add_argument("--out-dir", default="outputs/confstem/figures")
+    p.set_defaults(func=cmd_plot)
 
     args = parser.parse_args(argv)
     return args.func(args)

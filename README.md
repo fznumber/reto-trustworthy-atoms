@@ -70,6 +70,38 @@ python -m venv .venv && .venv/bin/pip install -e ".[dev]" numpy scipy matplotlib
   (sintética); en experimental se sostiene el *ranking*, no el umbral
   numérico — se declara en el informe.
 
+## Resultados (16 dic 2026, rama `feature/conformal-confidence`)
+
+**Ladder sintético oficial** (6000 imágenes; modelo y calibración solo en
+`validation` n=1032, evaluación en `test` n=120 y `test` oficial n=4848):
+
+| | AUROC (test oficial) | Riesgo @25% cob. | @50% | @75% |
+|---|---|---|---|---|
+| **confstem (conformal)** | **0.984** | **0.2%** | 0.3% | 5.6% |
+| confianza baseline | 0.611 | 19.1% | 20.8% | 23.4% |
+
+**Certificación conformal** (calibración n=228, δ=0.05, Clopper-Pearson):
+
+| α pedido | Umbral | Aceptadas | Riesgo empír. | Cota garantizada |
+|---|---|---|---|---|
+| 0.10 | 0.614 | 168 (74%) | 4.2% | **7.7% ≤ 10%** ✅ |
+| 0.20 | 0.540 | 185 (81%) | 10.8% | **15.3% ≤ 20%** ✅ |
+| 0.30 | 0.272 | 218 (96%) | 24.3% | **29.6% ≤ 30%** ✅ |
+
+**10 experimentales (scorer oficial, solo inferencia):** F1 0.944, error
+medio 0.41 px; 0% de imágenes fallidas en TODAS las coberturas; al abstener
+mejora (top-30%: F1 0.953, 0.34 px). Scores en rango 0.889–0.915 (sin
+saturación tras normalizar las features de intensidad al rango percentil).
+
+Salvedades a declarar: (1) las garantías valen sobre la distribución de
+calibración sintética; en experimental se sostiene el ranking, no el umbral;
+(2) las 10 experimentales no contienen ninguna imagen fallida, así que el
+ranking no puede validarse ahí — la validación de fallos es sintética;
+(3) las features de intensidad se normalizan al rango percentil [1,99] para
+ser invariantes entre unidades sintéticas (orden 1) y experimentales (orden
+10³), verificado con z-scores: todas las features estructurales quedan con
+|z| < 2.1.
+
 ## Referencias
 
 - Control de riesgo conformal / selective prediction (Angelopoulos et al.,
