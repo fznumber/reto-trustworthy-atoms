@@ -4,9 +4,7 @@ Documentos de investigación del equipo sobre el **reto 1.18 "Can we trust the a
 (Hackathon *Machine Learning for Microscopy 3*, 2026, Forschungszentrum Jülich,
 líder de reto: Bashir Kazimi).
 
-> El código y la solución del reto viven en el repositorio canónico:
-> **https://github.com/fznumber/tilcayos-trustworthy-atoms**
-> Este repositorio reúne únicamente la documentación de investigación.
+Este repositorio reúne la documentación de investigación del equipo sobre el reto.
 
 ## Contenido
 
