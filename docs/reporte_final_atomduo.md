@@ -213,3 +213,22 @@ Un **fallo** es una imagen con F1 < 0,8. El *reliable yield* cuenta las imágene
 3. **Sabemos cuándo dudar en sintéticas y somos honestos en reales:** AUC 0,991 frente a 0,780 en sintéticas, y en reales la referencia misma es dudosa.
 
 **Archivos de apoyo:** `SUMMARY.md`, `WRITEUP.md`, `figures/` (gráfica por ruido, figura de éxito y fallo, ruido real, Nano Banana) y `validation_results/` (todas las tablas en CSV).
+
+---
+
+## 10. Resultados finales (evaluación única, 17 dic)
+
+| F1 / error de posición | Foto cruda | Gaussiano oficial | **AtomDuo** | U-Net de los autores |
+|---|---:|---:|---:|---:|
+| **10 imágenes `experimental`** | 0,944 / 0,410 px | 0,927 / 0,261 px | **0,964 / 0,210 px** | 0,963 / 0,170 px |
+| `ladder` test sintético (4848) | 0,829 / 0,738 px | 0,956 / 0,461 px | **0,992 / 0,275 px** | 0,993 / 0,279 px |
+| **Wei** (94, otros materiales) | 0,286 / 0,993 px | 0,583 / 0,762 px | **0,858 / 0,466 px** | sin medir |
+
+- **En las 10 reales, AtomDuo es lo único que mejora la detección y la posición a la vez**, frente a la cruda y al gaussiano. Los perdidos bajan de 51 a 6 y los inventados no suben (51 → 46). Empata con la U-Net de los autores en F1; ellos ubican algo mejor, con su propio buscador.
+- **Casi todos los "inventados" en las reales están en el borde de la imagen:** son columnas cortadas por el marco, que la referencia no anota. Se ve en `figures/experimental_figure.png`.
+- **En el test sintético repite la cifra de validación** (0,992): elegir con validación no la infló.
+- **Wei:** pasa de 0,583 a 0,858 y gana en los 10 grupos espaciales. El error mediano baja de 0,0102 a 0,0064 nm.
+- **El orden de confianza por imagen funciona en Wei:** fallan el 29 % de todas las imágenes, pero solo el 4 % del cuarto en el que AtomDuo más confía (el gaussiano: 56 % y 50 %).
+- **Las marcas por átomo en Wei:** los rojos son erróneos el 67 % de las veces y los verdes, el 11 %. En las 10 reales casi nada sale rojo, y los inventados del borde quedan en verde.
+
+**Para el resumen:** la frase principal es *"On the ten experimental images, AtomDuo is the only input that improves both detection and position: F1 0.964 and 0.210 px, against 0.927 and 0.261 px for the official blur"*.
