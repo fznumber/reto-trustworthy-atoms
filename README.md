@@ -21,7 +21,15 @@ Entry of **Team Tilcayos** for challenge 1.18 of the *Machine Learning for Micro
 | Gaussian blur (official baseline) | 0.960 (0.950–0.968) | 0.459 px | 716 | 4775 |
 | **AtomDuo** | **0.992 (0.988–0.996)** | **0.273 px** | **386** | **721** |
 
-These images were also used to choose the method. The final test sets (synthetic test, 10 experimental images, Wei) are evaluated once, after freezing: see `WRITEUP.md`, section 6.
+These images were also used to choose the method. **Final evaluation, run once with the method frozen** (`final_results/`):
+
+| F1 / position error | Raw | Gaussian blur | **AtomDuo** |
+|---|---:|---:|---:|
+| 10 experimental images | 0.944 / 0.410 px | 0.927 / 0.261 px | **0.964 / 0.210 px** |
+| Synthetic test, 4848 images | 0.829 / 0.738 px | 0.956 / 0.461 px | **0.992 / 0.275 px** |
+| Wei, 94 images of other materials | 0.286 / 0.993 px | 0.583 / 0.762 px | **0.858 / 0.466 px** |
+
+Details, intervals, reliability against coverage and flags: `WRITEUP.md`, section 6.
 
 ## How it works
 ```
@@ -65,6 +73,7 @@ python -m atoms_challenge.cli evaluate --data data/prepared/ladder-30 --split va
 | `submission.ipynb` | The whole entry, start to finish |
 | `training/` | The exact scripts that trained the two networks, and the training chain step by step |
 | `run_final.py` | The single final evaluation, as run on our cloud account (the bucket is read from `RESULTS_BUCKET`) |
+| `final_results/` | The single final evaluation: tables, figures, official scorer outputs and `record.json` with the hash of every file used |
 | `validation_results/` | Validation rehearsal: scores, noise levels, coverage, flags, what cleaning changed, confidence summary, erased-column test (`ERASED_COLUMNS.md`) |
 | `figures/` | Figures used in the summary and the report |
 | `submissions/` | Hackathon deliverables: summary, video script, final predictions |

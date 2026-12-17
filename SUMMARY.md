@@ -21,11 +21,13 @@ F1 goes from 0 to 1 and falls with lost or invented columns. Everything was chos
 | Real series, noisiest (`in_situ`) | 0.310 | 0.320 | **0.687** |
 | Real series, cleanest (`grain_boundary`) | **0.976** | 0.943 | 0.957 |
 | Erased columns drawn back (real series `particle_1`) | 18 % | — | **12 %** |
-| **Final test:** synthetic, 4848 images | 0.956 | **0.993** | TBD |
-| **Final test:** 10 experimental images (raw image: 0.944) | 0.927 | 0.963 | TBD |
-| **Final test:** Wei, 94 images | 0.583 | not measured | TBD |
+| **Final test:** synthetic, 4848 images | 0.956 | 0.993 | 0.992 |
+| **Final test:** 10 experimental images (raw image: 0.944) | 0.927 | 0.963 | 0.964 |
+| **Final test:** Wei, 94 images | 0.583 | not measured | 0.858 |
 
 <sub>*With its own finder. The real series have no labels: the reference is the average of neighbouring frames. The second row uses our own noise, similar to our training, which favours us. AtomDuo saw other frames of the real series, without labels.</sub>
+
+**Final test, run once with the method frozen.** On the ten experimental images AtomDuo is the only input that improves both detection and position over the raw image and the blur (F1 0.964 and 0.210 px; blur 0.927 and 0.261 px; raw 0.944 and 0.410 px): missed columns fall from 51 to 6 and invented ones do not rise. On the synthetic test it repeats its validation score (0.992), and on Wei's 94 images of other materials it lifts F1 from 0.583 to 0.858, in every space group.
 
 **Cleaning helps, and the gain grows with noise.** With the same finder, AtomDuo improves detection and position at once on validation (F1 0.960 → 0.992, error 0.459 → 0.273 px; +0.032, 95 % interval 0.026 to 0.039). At the noisiest level the error falls from 0.84 to 0.46 px. On the cleanest real series a simple blur still wins.
 

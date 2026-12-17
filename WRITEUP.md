@@ -1,7 +1,7 @@
 # Can we trust the atoms? Full report
 *Annex to [SUMMARY.md](SUMMARY.md).*
 
-*`TBD` marks numbers that come from the single final evaluation.*
+*Section 6 comes from the single final evaluation, run once with the method frozen.*
 
 ## 1. The question
 Electron microscope images of atoms are noisy. A program can clean them, but a clean image is not proof. While cleaning, it can lose a faint column, move one, or draw one that was never there. So we ask: **does cleaning improve the measured positions, and can we tell when it fails?**
@@ -121,41 +121,53 @@ On left-out scenes the order holds (no failure at 75 % coverage), but failures a
 ### Detection and position (all images)
 | F1 / error in px | Raw | Gaussian | **AtomDuo** | Authors' U-Net |
 |---|---:|---:|---:|---:|
-| Synthetic test, 4848 images | 0.829 / 0.738 | 0.956 / 0.461 | TBD | **0.993** / 0.279 |
-| 10 experimental images | 0.944 / 0.410 | 0.927 / 0.261 | TBD | 0.963 / 0.170 |
-| Wei, 94 images | 0.286 / 0.993 | 0.583 / 0.762 | TBD | not measured |
+| Synthetic test, 4848 images | 0.829 / 0.738 | 0.956 / 0.461 | 0.992 / 0.275 | **0.993** / 0.279 |
+| 10 experimental images | 0.944 / 0.410 | 0.927 / 0.261 | 0.964 / 0.210 | 0.963 / 0.170 |
+| Wei, 94 images | 0.286 / 0.993 | 0.583 / 0.762 | 0.858 / 0.466 | not measured |
 
 The U-Net uses its own finder, so that column compares whole systems, not only cleaning.
 
 On the ten experimental images, blurring **lowers** F1 from 0.944 to 0.927 and also lowers the error. Both numbers must be read together.
 
+**Reading the final results**
+- **Synthetic test:** the same F1 and error as on validation (0.992 and 0.275 px against 0.992 and 0.273 px), so choosing the method on validation did not inflate it. Gain over Gaussian +0.036 (0.033 to 0.039).
+- **Ten experimental images:** AtomDuo is the only input that improves **both** numbers over the raw image and the blur: F1 0.964 (0.951 to 0.975) and 0.210 px, against 0.944 / 0.410 px raw and 0.927 / 0.261 px blurred. Missed columns drop from 51 to 6, and invented ones do not rise (51 → 46). It ties with the authors' U-Net in F1 (0.963), which places columns more precisely (0.170 px) with its own finder.
+- **Most "invented" columns on the experimental images lie on the image border** (see the figure in section 7): columns cut by the frame, which the reference does not annotate. The raw image supports them, so they stay green. We apply no border rule, because that would be tuning on the test images.
+- **Wei (94 images, other materials and microscopes):** F1 0.583 → 0.858 and median error 0.0102 → 0.0064 nm against the blur, in every space group.
+- **Image ranking transfers to Wei:** failed images (F1 < 0.8) are 29 % of all, but only 4 % of the quarter AtomDuo trusts most (Gaussian with the official confidence: 56 % and 50 %). The ten experimental images contain no failure, so there the ranking cannot be tested.
+- **Atom flags:** on Wei, red atoms are wrong 67 % of the time against 11 % for green ones. On the experimental images only 1 atom is red, and the invented border columns stay green: the flags do not catch them.
+
 ### Reliability against coverage
 | Images kept | Synthetic test: failures / yield | Experimental: failures / yield | Wei: failures / yield |
 |---:|---:|---:|---:|
-| 25 % | TBD | TBD | TBD |
-| 50 % | TBD | TBD | TBD |
-| 75 % | TBD | TBD | TBD |
-| 100 % | TBD | TBD | TBD |
+| 25 % | 0.0% / 25.0% | 0.0% / 30.0% | 4.2% / 24.5% |
+| 50 % | 0.0% / 50.0% | 0.0% / 50.0% | 4.3% / 47.9% |
+| 75 % | 0.0% / 75.0% | 0.0% / 80.0% | 12.7% / 66.0% |
+| 100 % | 0.4% / 99.6% | 0.0% / 100.0% | 28.7% / 71.3% |
 
 ### Flags
 | Correct atoms | Synthetic test | Experimental | Wei |
 |---|---:|---:|---:|
-| Green | TBD | TBD | TBD |
-| Red | TBD | TBD | TBD |
+| Green | 99.92% of 291094 | 93.93% of 741 | 88.65% of 41601 |
+| Red | 84.89% of 3395 | 0.00% of 1 | 33.28% of 4108 |
 
-- Intervals by scene, and by group of repeated labels in Wei: TBD.
-- Wei by material, and error in nm per image (pixel sizes differ, so it is never averaged into one number): TBD.
+- Intervals by scene, and by group of repeated labels in Wei: synthetic test: F1 0.992 (0.989 to 0.994), gain over Gaussian +0.036 (0.033 to 0.039), 404 groups; experimental: F1 0.964 (0.951 to 0.975), gain over Gaussian +0.037 (0.029 to 0.044), 10 groups; Wei: F1 0.858 (0.816 to 0.896), gain over Gaussian +0.276 (0.187 to 0.368), 64 groups.
+- Wei error in nm, one value per image (pixel sizes differ, so it is never pooled): raw: median 0.0150 nm (quartiles 0.0107 to 0.0183, 94 images); gaussian: median 0.0102 nm (quartiles 0.0076 to 0.0138, 94 images); ours: median 0.0064 nm (quartiles 0.0044 to 0.0095, 94 images). Wei by space group: AtomDuo beats the Gaussian blur in all 10 groups, for example Pm-3m (37 images) 0.721 → 0.880, P63/mmc (14) 0.534 → 0.767, R-3c (6) 0.339 → 0.820; full table in `final_results/wei_test/table_strata.csv`.
 
 ## 7. Figure: one success and one failure
 ![Validation figure](figures/validation_figure.png)
 
-*Validation images; the version with experimental images is TBD.* Left to right: original, cleaned, reference against prediction, and what we would trust.
+*Validation images.* Left to right: original, cleaned, reference against prediction, and what we would trust.
 
 **Top, a noisy image (noise level 10).** All 26 columns are found, none invented, all green.
 
 **Bottom, our worst image (noise level 11).** F1 is 0.25: 16 correct, 41 invented, 54 missed. Only a few pixels in the whole image received any signal, about two per column. The networks turn isolated pixels into small spots and the finder accepts them. The information is simply not there.
 
 The warning is right, but **for a modest reason**: the background has no signal at all, so its noise cannot be measured and every atom is red by default. It means "this cannot be checked", not "we detected the false ones".
+
+![Experimental figure](figures/experimental_figure.png)
+
+**Two of the ten experimental images** (all ten: `figures/experimental_figure_all.png`). Every reference column is found (0 missed in both). The "invented" columns (red crosses, third column) sit on the image border, mostly along the bottom edge: columns cut by the frame that the reference leaves out. They are supported by the raw image, so they stay green. Note also the support below the particle: its columns look brighter than the platinum ones, although platinum is heavier, because HAADF intensity depends on column thickness as well as atomic number.
 
 ## 8. What it means physically
 - **Electrons set a limit.** Following De Backer et al. (2016), we estimated the smallest position error an unbiased fit could reach (Cramér–Rao bound, with Poisson counting and our scan trace), for the cleaning network alone. With moderate noise we are close to it (0.29 px against 0.27 px). With strong noise the network falls **below** it (0.56 px against 0.84 px). That does not break physics: the network adds what it learned about how crystals are arranged, so **part of the position comes from habit, not from electrons**. That is exactly where a defect deserves the most doubt. *The bound is approximate, and the error counts only columns found within 2 px, which favours every method.*
