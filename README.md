@@ -174,6 +174,106 @@ experiment notebooks:
    F1 at high signal**, where the finder is already precision-limited by
    the prior.
 
+## References
+
+Scientific literature that supports the method and its evaluation. Each line of
+the solution is grounded in prior work; metrics in these papers use their own
+datasets, tolerances and protocols and **must not be compared directly** with
+our hackathon numbers (the challenge fixes a 2-pixel tolerance and full-coverage
+evaluation). The full annotated bibliography is in
+[`documentos/referencias/Bibliography_Challenge_1_18_Trustworthy_Atoms_v3_EN.docx`](documentos/referencias/Bibliography_Challenge_1_18_Trustworthy_Atoms_v3_EN.docx);
+local PDFs are noted below.
+
+**Challenge dataset and benchmark**
+
+- Eliasson, H. & Erni, R. (2024). *Localization and segmentation of atomic
+  columns in supported nanoparticles for fast STEM.* npj Comput. Mater. 10, 168.
+  [10.1038/s41524-024-01360-0](https://doi.org/10.1038/s41524-024-01360-0) —
+  source of the ParticleLocSeg data. PDF in `documentos/informes/`.
+- Wei, J. et al. (2023). *Benchmark tests of atom segmentation deep-learning
+  models with a consistent dataset.* Microsc. Microanal. 29(2), 552–562.
+  [10.1093/micmic/ozac043](https://doi.org/10.1093/micmic/ozac043) — the Wei
+  transfer set.
+
+**Atomic-column localization and quantification**
+
+- Nord, M. et al. (2017). *Atomap: automated analysis via 2D Gaussian fitting.*
+  Adv. Struct. Chem. Imaging 3, 9.
+  [10.1186/s40679-017-0042-5](https://doi.org/10.1186/s40679-017-0042-5)
+- Mukherjee, D. et al. (2020). *mpfit: robust fitting with multiple Gaussian
+  peaks.* Adv. Struct. Chem. Imaging 6, 1.
+  [10.1186/s40679-020-0068-y](https://doi.org/10.1186/s40679-020-0068-y)
+- De Backer, A. et al. (2016/2017). *StatSTEM: model-based quantification of
+  atomic-resolution EM images.* Ultramicroscopy 171, 104–116
+  ([10.1016/j.ultramic.2016.08.018](https://doi.org/10.1016/j.ultramic.2016.08.018),
+  preprint PDF `documentos/referencias/135516.pdf`) and J. Phys. Conf. Ser. 902,
+  012013 ([10.1088/1742-6596/902/1/012013](https://doi.org/10.1088/1742-6596/902/1/012013)).
+- Zhao, Z. et al. (2025). *STEMax_PF: accurate and fast peak-finding for atom
+  quantitative analysis.* Microstructures 5, 20250100.
+  [10.20517/microstructures.2025.29](https://doi.org/10.20517/microstructures.2025.29) —
+  PDF `documentos/referencias/microstructures5029_down.pdf`.
+- Han, J. et al. (2022). *Materials property mapping via ML-based sub-pixel
+  processing* (Anscombe+BM3D, K-means, center of mass). npj Comput. Mater. 8,
+  196. [10.1038/s41524-022-00880-x](https://doi.org/10.1038/s41524-022-00880-x)
+
+**Denoising / enhancement (our Restormer line)**
+
+- Mevenkamp, N. et al. (2015). *Poisson-noise removal from HR-STEM via periodic
+  block matching.* Adv. Struct. Chem. Imaging 1, 3.
+  [10.1186/s40679-015-0004-8](https://doi.org/10.1186/s40679-015-0004-8)
+- Lobato, I., Friedrich, T. & Van Aert, S. (2024). *Deep CNNs to restore
+  single-shot electron-microscopy images.* npj Comput. Mater. 10, 10.
+  [10.1038/s41524-023-01188-0](https://doi.org/10.1038/s41524-023-01188-0)
+- Wang, F. et al. (2020). *Noise2Atom: unsupervised denoising for STEM* —
+  documents the exact failure modes we guard against (false atoms from
+  background overfitting). Appl. Microsc. 50, 23.
+  [10.1186/s42649-020-00041-8](https://doi.org/10.1186/s42649-020-00041-8)
+- Lee, S. et al. (2026). *AI-assisted atomic-scale analysis in STEM images.*
+  J. Anal. Sci. Technol. 17, 35.
+  [10.1186/s40543-026-00558-9](https://doi.org/10.1186/s40543-026-00558-9) —
+  PDF `documentos/referencias/s40543-026-00558-9.pdf`.
+
+**Detection with deep learning**
+
+- Lin, Y. et al. (2023). *AtomID-Net: multiscale detection from low-SNR TEM.*
+  Small Sci. 3(8), 2300031.
+  [10.1002/smsc.202300031](https://doi.org/10.1002/smsc.202300031)
+- Lin, R. et al. (2021). *TEMImageNet & AtomSegNet.* Sci. Rep. 11, 5386.
+  [10.1038/s41598-021-84499-w](https://doi.org/10.1038/s41598-021-84499-w)
+
+**Matching (our Hungarian ≤2 px assignment)**
+
+- Kuhn, H. W. (1955). *The Hungarian method for the assignment problem.*
+  [10.1002/nav.3800020109](https://doi.org/10.1002/nav.3800020109)
+- Munkres, J. (1957). *Algorithms for the assignment and transportation
+  problems.* [10.1137/0105003](https://doi.org/10.1137/0105003)
+
+**Confidence, calibration and uncertainty (our conformal line + audit)**
+
+- Angelopoulos, A. N. & Bates, S. (2023). *Conformal prediction: a gentle
+  introduction.* Found. Trends ML 16(4–5), 494–591. —
+  statistical guarantee behind `src/confstem/`.
+  [10.1561/2200000101](https://doi.org/10.1561/2200000101)
+- Guo, C. et al. (2017). *On calibration of modern neural networks.* ICML. —
+  why raw network confidence is miscalibrated.
+  [10.48550/arXiv.1706.04599](https://doi.org/10.48550/arXiv.1706.04599)
+- Nomura, Y. et al. (2024). *Bayesian inference of atomic-column positions in
+  STEM.* Microscopy 73, 481–487.
+  [10.1093/jmicro/dfae025](https://doi.org/10.1093/jmicro/dfae025)
+- Guo, Y. et al. (2021). *Defect detection via unsupervised learning with
+  translational invariance* (OCSVM + Patterson function) — basis of the
+  `src/trustatoms/audit.py` phantom-atom check. npj Comput. Mater. 7, 180.
+  [10.1038/s41524-021-00642-1](https://doi.org/10.1038/s41524-021-00642-1)
+
+**Synthetic data and transfer**
+
+- Rangel DaCosta, L. et al. (2024). *A robust synthetic-data framework for ML in
+  HRTEM.* npj Comput. Mater. 10, 165.
+  [10.1038/s41524-024-01336-0](https://doi.org/10.1038/s41524-024-01336-0)
+
+A condensed internal STEM physics guide the team used is kept at
+`documentos/referencias/Microscopía STEM.pdf` (Spanish, archive material).
+
 ## Submissions
 
 Deliverables required by the official
