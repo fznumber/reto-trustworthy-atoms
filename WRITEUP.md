@@ -74,6 +74,8 @@ On synthetic images the networks are almost tied: **the recipe mattered more tha
 
 † AtomDuo saw other frames of these two series, without labels, in its extra step.
 
+Erased-column rates for all 15 main models: `validation_results/erased_columns_bench.csv` (see `ERASED_COLUMNS.md` there).
+
 Warnings. The realistic noise is ours and resembles our training noise, **which favours us**. The real series have no labels: the reference is the official finder on the average of neighbouring frames, so it is approximate. `particle_1` is the series closest to the ten experimental images; we never trained on it. The erased-column test removes a **whole projected column** down to the background, so it measures whether the method **invents a column**. A single vacancy inside a column of *n* atoms changes the HAADF intensity by only about 1/*n* (and depends on depth, because of channelling); this test does not measure that.
 
 ### Does the fractal idea help?
@@ -96,7 +98,7 @@ Numbers from scenes **left out** when the confidence was trained (four rotating 
 | Real BiFeO3, as recorded | **0.919** | 0.684 | |
 
 - **Read "green" against the base rate.** Overall precision is already 99.45 %, so "green atoms are correct" says little on its own. What matters is the concentration: in the validation rehearsal, 0.03 % of green atoms are wrong, against 20 % of red ones, about **36 times** the base error rate (`validation_results/table_flags.csv`; the final confidence saw these scenes, so this is an upper bound).
-- **Erased columns** (288 synthetic tests): AtomDuo redraws 43; only 2 stay green.
+- **Erased columns** (288 synthetic tests): AtomDuo redraws 43; only 2 stay green (`validation_results/erased_columns_flags.csv`).
 - **It works much better on synthetic images than on real ones.** On the real series the confidence is not clearly better than the official one, and on BiFeO3 it is worse. Adding the two does not fix it, and training the trees with real series too gave no stable gain. Part of the drop may be the reference itself: in the real series a "false" column is one missing from the average of neighbouring frames. A blind human review of 40 doubtful columns is under way.
 - **On real images p is too optimistic**: it is a ranking, not a probability.
 - **Red means "look at it", not "false".** Most red atoms are real. Deleting them would remove faint but real columns (in BiFeO3 with added noise, deleting atoms with z below 1 lowered F1 from 0.746 to 0.665). That is why we only mark.

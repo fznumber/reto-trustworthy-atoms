@@ -64,7 +64,7 @@ python -m atoms_challenge.cli evaluate --data data/prepared/ladder-30 --split va
 | `method_and_weights.zip` | `method/` and `weights/` in one file, for the notebook |
 | `submission.ipynb` | The whole entry, start to finish |
 | `run_final.py` | The single final evaluation, as run on our cloud account (the bucket is read from `RESULTS_BUCKET`) |
-| `validation_results/` | Validation rehearsal: scores, noise levels, coverage, flags, what cleaning changed, confidence summary |
+| `validation_results/` | Validation rehearsal: scores, noise levels, coverage, flags, what cleaning changed, confidence summary, erased-column test (`ERASED_COLUMNS.md`) |
 | `figures/` | Figures used in the summary and the report |
 | `submissions/` | Hackathon deliverables: summary, video script, final predictions |
 | `annex/denoising_audit/` | Separate earlier line by a teammate, not part of the method: ResUNet/NAFNet denoisers and a per-image audit (notebook 01), with its own README |
@@ -94,6 +94,48 @@ python -m atoms_challenge.cli evaluate --data data/prepared/ladder-30 --split va
 | [Challenge starter](https://github.com/DL4EM/michack3-trustworthy-atoms) | Finder and evaluator, unmodified, commit `cd3a286` | MIT |
 
 We changed the format of the ParticleLocSeg data (pickle to NPZ, coordinate order) with the official starter, and added noise to it for training.
+
+## References
+Scientific literature behind the method and its evaluation. Metrics in these papers use their own datasets, tolerances and protocols, so they **must not be compared directly** with our numbers (the challenge fixes a 2-pixel tolerance and full-coverage evaluation).
+
+**Challenge data and benchmarks**
+- Eliasson, H. & Erni, R. (2024). Localization and segmentation of atomic columns in supported nanoparticles for fast scanning transmission electron microscopy. *npj Comput. Mater.* 10, 168. [doi:10.1038/s41524-024-01360-0](https://doi.org/10.1038/s41524-024-01360-0). Data: [doi:10.5281/zenodo.10887716](https://doi.org/10.5281/zenodo.10887716)
+- Wei, J., Blaiszik, B., Scourtas, A., Morgan, D. & Voyles, P. M. (2023). Benchmark tests of atom segmentation deep learning models with a consistent dataset. *Microsc. Microanal.* 29(2), 552–562. [doi:10.1093/micmic/ozac043](https://doi.org/10.1093/micmic/ozac043). Data: [doi:10.18126/E73H-3W6N](https://doi.org/10.18126/E73H-3W6N)
+- BiFeO3 STEM data. [zenodo.org/records/4555979](https://zenodo.org/records/4555979)
+
+**HAADF physics and column quantification**
+- Dwyer, C. (2021). Quantitative annular dark-field imaging in the scanning transmission electron microscope — a review. *J. Phys. Mater.* 4(4), 042006. [doi:10.1088/2515-7639/ac1ab8](https://doi.org/10.1088/2515-7639/ac1ab8) — why a spot is a projected column whose intensity depends on thickness and atomic number.
+- De Backer, A., Van den Bos, K. H. W., Van den Broek, W., Sijbers, J. & Van Aert, S. (2016). StatSTEM: an efficient approach for accurate and precise model-based quantification of atomic resolution electron microscopy images. *Ultramicroscopy* 171, 104–116. [doi:10.1016/j.ultramic.2016.08.018](https://doi.org/10.1016/j.ultramic.2016.08.018) — basis of our Cramér–Rao estimate.
+- Nord, M. et al. (2017). Atomap: automated analysis of atomic resolution images using two-dimensional Gaussian fitting. *Adv. Struct. Chem. Imaging* 3, 9. [doi:10.1186/s40679-017-0042-5](https://doi.org/10.1186/s40679-017-0042-5)
+- Mukherjee, D., Miao, L., Stone, G. & Alem, N. (2020). mpfit: a robust method for fitting atomic resolution images with multiple Gaussian peaks. *Adv. Struct. Chem. Imaging* 6, 1. [doi:10.1186/s40679-020-0068-y](https://doi.org/10.1186/s40679-020-0068-y)
+- Zhao, Z. et al. (2025). STEMax_PF: accurate and fast peak-finding for atom quantitative analysis. *Microstructures* 5, 20250100. [doi:10.20517/microstructures.2025.29](https://doi.org/10.20517/microstructures.2025.29)
+- Han, J. et al. (2022). Materials property mapping from atomic scale imaging via machine learning based sub-pixel processing. *npj Comput. Mater.* 8, 196. [doi:10.1038/s41524-022-00880-x](https://doi.org/10.1038/s41524-022-00880-x)
+
+**Denoising and its failure modes**
+- Zamir, S. W. et al. (2022). Restormer: efficient transformer for high-resolution image restoration. [arXiv:2111.09881](https://arxiv.org/abs/2111.09881) — the architecture of both AtomDuo networks.
+- Chen, L. et al. (2022). Simple baselines for image restoration (NAFNet). [arXiv:2204.04676](https://arxiv.org/abs/2204.04676)
+- Mevenkamp, N. et al. (2015). Poisson noise removal from high-resolution STEM images based on periodic block matching. *Adv. Struct. Chem. Imaging* 1, 3. [doi:10.1186/s40679-015-0004-8](https://doi.org/10.1186/s40679-015-0004-8)
+- Lobato, I., Friedrich, T. & Van Aert, S. (2024). Deep convolutional neural networks to restore single-shot electron microscopy images. *npj Comput. Mater.* 10, 10. [doi:10.1038/s41524-023-01188-0](https://doi.org/10.1038/s41524-023-01188-0)
+- Wang, F., Henninen, T. R., Keller, D. & Erni, R. (2020). Noise2Atom: unsupervised denoising for scanning transmission electron microscopy images. *Appl. Microsc.* 50, 23. [doi:10.1186/s42649-020-00041-8](https://doi.org/10.1186/s42649-020-00041-8) — documents false atoms drawn by a denoiser, the failure our checks target.
+- Lee, S. et al. (2026). AI-assisted atomic-scale analysis in STEM images. *J. Anal. Sci. Technol.* 17, 35. [doi:10.1186/s40543-026-00558-9](https://doi.org/10.1186/s40543-026-00558-9)
+
+**Detection with deep learning**
+- Lin, R., Zhang, R., Wang, C., Yang, X.-Q. & Xin, H. L. (2021). TEMImageNet training library and AtomSegNet deep-learning models for high-precision atom segmentation, localization, denoising, and deblurring of atomic-resolution images. *Sci. Rep.* 11, 5386. [doi:10.1038/s41598-021-84499-w](https://doi.org/10.1038/s41598-021-84499-w)
+- Lin, Y. et al. (2023). A multiscale deep-learning model for atom identification from low-signal-to-noise-ratio transmission electron microscopy images. *Small Sci.* 3(8), 2300031. [doi:10.1002/smsc.202300031](https://doi.org/10.1002/smsc.202300031)
+
+**Matching**
+- Kuhn, H. W. (1955). The Hungarian method for the assignment problem. *Nav. Res. Logist. Q.* 2(1–2), 83–97. [doi:10.1002/nav.3800020109](https://doi.org/10.1002/nav.3800020109)
+- Munkres, J. (1957). Algorithms for the assignment and transportation problems. *J. Soc. Ind. Appl. Math.* 5(1), 32–38. [doi:10.1137/0105003](https://doi.org/10.1137/0105003)
+
+**Confidence, calibration and uncertainty**
+- Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017). On calibration of modern neural networks. *ICML*. [doi:10.48550/arXiv.1706.04599](https://doi.org/10.48550/arXiv.1706.04599) — why a raw score is not a probability.
+- Angelopoulos, A. N. & Bates, S. (2023). Conformal prediction: a gentle introduction. *Found. Trends Mach. Learn.* 16(4–5), 494–591. [doi:10.1561/2200000101](https://doi.org/10.1561/2200000101) — basis of `annex/conformal_confidence/`.
+- Nomura, Y., Anada, S. & Kobayashi, S. (2024). Bayesian inference of atomic column positions in scanning transmission electron microscopy images. *Microscopy* 73, 481–487. [doi:10.1093/jmicro/dfae025](https://doi.org/10.1093/jmicro/dfae025)
+- Guo, Y. et al. (2021). Defect detection in atomic-resolution images via unsupervised learning with translational invariance. *npj Comput. Mater.* 7, 180. [doi:10.1038/s41524-021-00642-1](https://doi.org/10.1038/s41524-021-00642-1) — one-class SVM and Patterson function, basis of the audit in `annex/denoising_audit/`.
+
+**Texture and synthetic data**
+- Plotnick, R. E. et al. (1996). Lacunarity analysis: a general technique for the analysis of spatial patterns. *Phys. Rev. E* 53(5), 5461–5468. [doi:10.1103/PhysRevE.53.5461](https://doi.org/10.1103/PhysRevE.53.5461)
+- Rangel DaCosta, L., Sytwu, K., Groschner, C. & Scott, M. C. (2024). A robust synthetic data generation framework for machine learning in high-resolution transmission electron microscopy (HRTEM). *npj Comput. Mater.* 10, 165. [doi:10.1038/s41524-024-01336-0](https://doi.org/10.1038/s41524-024-01336-0)
 
 ## License
 Our code and trained weights: [MIT](LICENSE). The sources in the table keep their own licenses.
