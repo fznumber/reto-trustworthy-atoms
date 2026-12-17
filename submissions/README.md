@@ -19,15 +19,15 @@ in a single submission.
 ### Direct links (copy-paste for the form)
 
 - **Repository @ pinned commit:**
-  `https://github.com/fznumber/reto-trustworthy-atoms/tree/f9a1d4d`
+  `https://github.com/fznumber/reto-trustworthy-atoms/tree/efe4038`
 - **Notebook 01 — denoising + audit:**
-  `https://github.com/fznumber/reto-trustworthy-atoms/blob/f9a1d4d/notebooks/01_denoising_y_auditoria.ipynb`
+  `https://github.com/fznumber/reto-trustworthy-atoms/blob/efe4038/notebooks/01_denoising_y_auditoria.ipynb`
   ([Colab](https://colab.research.google.com/github/fznumber/reto-trustworthy-atoms/blob/main/notebooks/01_denoising_y_auditoria.ipynb))
 - **Notebook 02 — meeting 2026-12-16 (cruce, leaderboard, holes):**
-  `https://github.com/fznumber/reto-trustworthy-atoms/blob/f9a1d4d/notebooks/02_reunion_16-dic-2026.ipynb`
+  `https://github.com/fznumber/reto-trustworthy-atoms/blob/efe4038/notebooks/02_reunion_16-dic-2026.ipynb`
   ([Colab](https://colab.research.google.com/github/fznumber/reto-trustworthy-atoms/blob/main/notebooks/02_reunion_16-dic-2026.ipynb))
 - **Final method (code that produces the predictions):**
-  `https://github.com/fznumber/reto-trustworthy-atoms/tree/f9a1d4d/reunion/method`
+  `https://github.com/fznumber/reto-trustworthy-atoms/tree/efe4038/reunion/method`
 | 4 | All solutions of the challenge in a single submission | this repository | ✅ |
 
 Submission form fields to fill in (suggested wording):

@@ -103,7 +103,7 @@ Notes on running them:
   **expires around 2026-12-24** — after that, upload the ZIP from `origen/`
   manually, as the setup cell suggests).
 - For a reproducible citation, pin the commit instead of `main`
-  (current HEAD: `f9a1d4d`).
+  (current HEAD: `efe4038`).
 
 ## Reproducing
 
