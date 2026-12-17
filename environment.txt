@@ -1,6 +1,0 @@
-# Environment used for the archived runs (informational).
-# Notebook 01 ran on Google Colab (GPU, torch 2.x, Python 3.x).
-# Notebook 02 / reunion package ran locally with Python 3.12.
-#
-# Exact package versions were not pinned by the team; requirements.txt
-# lists the needed packages with conservative bounds.
