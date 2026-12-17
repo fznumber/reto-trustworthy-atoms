@@ -3,15 +3,17 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "confstem"
+name = "trustworthy-atoms"
 version = "0.1.0"
-description = "Confianza conformal selectiva para mediciones de columnas atómicas en STEM (reto 1.18)"
+description = "Trustworthy atoms (challenge 1.18): denoising + audit, hole-aware 'cruce' and conformal confidence for atomic-column STEM"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-# El starter del reto (atoms_challenge) debe instalarse aparte; ver README.
+# The challenge starter (atoms_challenge) must be installed separately; see README.
 dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
 
 [project.optional-dependencies]
+# src/trustatoms extras (notebook 01 experiments)
+trustatoms = ["pandas>=2.0", "torch>=2.1", "scikit-learn>=1.3", "matplotlib>=3.7"]
 dev = ["pytest>=7"]
 
 [project.scripts]
