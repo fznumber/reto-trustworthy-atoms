@@ -63,6 +63,7 @@ python -m atoms_challenge.cli evaluate --data data/prepared/ladder-30 --split va
 | `weights/` | The two AtomDuo networks (12 MB each) and the trained confidence (64 kB, plain NumPy arrays) |
 | `method_and_weights.zip` | `method/` and `weights/` in one file, for the notebook |
 | `submission.ipynb` | The whole entry, start to finish |
+| `training/` | The exact scripts that trained the two networks, and the training chain step by step |
 | `run_final.py` | The single final evaluation, as run on our cloud account (the bucket is read from `RESULTS_BUCKET`) |
 | `validation_results/` | Validation rehearsal: scores, noise levels, coverage, flags, what cleaning changed, confidence summary, erased-column test (`ERASED_COLUMNS.md`) |
 | `figures/` | Figures used in the summary and the report |
