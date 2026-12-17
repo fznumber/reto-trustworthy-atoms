@@ -1,0 +1,15 @@
+Mejora,En simple,Efecto medido,¿Está en el modelo de hoy?
+Loss de átomos,"Castiga perder, inventar y mover átomos",Ruido real: 0.780 → 0.944,Sí
+Entrenar con huecos,Quitamos y corremos átomos para que no complete el patrón,Huecos rellenados: 54 % → 21 %,Sí
+Ruido realista,"Conteo de electrones, rastro horizontal y fondo",Ruido real: 0.944 → 0.958,Sí
+Verificador,Pregunta a la foto original si ahí hay algo,Huecos: 21 % → 2 % (sintéticas),"Sí, como marca roja"
+Lacunaridad en la loss,La foto limpia debe repartir sus huecos como la original,Ruido real: +0.011 (2 semillas),Sí
+Dimensión fractal en la loss,Conservar la rugosidad,Ruido real: +0.012 (2 semillas); ubica peor,No: junto a lacunaridad no suma más
+Restormer,Red que relaciona zonas lejanas,Ruido real: 0.969 → 0.978,Sí
+Mitad del entrenamiento sin rastro,Corrige inventos con grano parejo,Reto: 0.979 → 0.988,Sí
+Confianza por átomo,20 señales dan una probabilidad por átomo,Atrapa 89 % de los inventados (reto),"Sí, sobre la red que limpia"
+Localizar sin limpiar,La red pinta dónde hay átomos,Error: 0.32 → 0.26 px (2 semillas),Sí
+Física en fotos reales,Cada átomo debe explicar electrones que la red no vio,in_situ: 0.39 → 0.66 (contra control),Sí
+Cruce,Promedio de limpiar y localizar,Reto: 0.992; ruido real: 0.976,Sí
+Átomos 3D con enlaces,Fotos de entrenamiento fabricadas con partículas 3D,"En el cruce, BiFeO3 con ruido: 0.778 → 0.847",En prueba: primer lugar del leaderboard
+Mapa de ediciones,Red que mira la foto y la limpia juntas,BiFeO3: 0.729 → 0.927,No: en prueba

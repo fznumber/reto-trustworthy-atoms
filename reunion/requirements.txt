@@ -1,0 +1,5 @@
+einops
+scipy
+pandas
+matplotlib
+https://github.com/DL4EM/michack3-trustworthy-atoms/archive/cd3a2869c19a840492ccdd50ed6e9e414465baf3.zip
