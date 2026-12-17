@@ -215,6 +215,11 @@ local PDFs are noted below.
 - Han, J. et al. (2022). *Materials property mapping via ML-based sub-pixel
   processing* (Anscombe+BM3D, K-means, center of mass). npj Comput. Mater. 8,
   196. [10.1038/s41524-022-00880-x](https://doi.org/10.1038/s41524-022-00880-x)
+- Dwyer, C. (2021). *Quantitative annular dark-field imaging in the STEM — a
+  review.* J. Phys. Mater. 4(4), 042006. — physics behind reading an ADF peak
+  as a projected column (intensity vs Z, thickness and dose), underpinning our
+  Limitations.
+  [10.1088/2515-7639/ac1ab8](https://doi.org/10.1088/2515-7639/ac1ab8)
 
 **Denoising / enhancement (our Restormer line)**
 
