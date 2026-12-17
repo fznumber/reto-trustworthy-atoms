@@ -67,6 +67,7 @@ python -m atoms_challenge.cli evaluate --data data/prepared/ladder-30 --split va
 | `validation_results/` | Validation rehearsal: scores, noise levels, coverage, flags, what cleaning changed, confidence summary |
 | `figures/` | Figures used in the summary and the report |
 | `submissions/` | Hackathon deliverables: summary, video script, final predictions |
+| `annex/denoising_audit/` | Separate earlier line by a teammate, not part of the method: ResUNet/NAFNet denoisers and a per-image audit (notebook 01), with its own README |
 | `annex/conformal_confidence/` | Separate line by a teammate, not part of the method: conformal risk control for the image confidence, with its own README |
 | `SUMMARY.md`, `WRITEUP.md`, `VIDEO_SCRIPT.md` | Summary, full report, video script |
 
