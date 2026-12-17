@@ -85,6 +85,26 @@ the official Gaussian baseline reaches F1 0.9274 with a mean error of
 `origen/reunion_reto118.zip` (SHA256 `8997edd6…6af0c`): it is the code that
 produced the numbers above, so it is deliberately **not refactored**.
 
+## Notebooks — direct links
+
+| Notebook | GitHub | Colab |
+|---|---|---|
+| 01 · Denoising + audit (experiment log) | [open on GitHub](https://github.com/fznumber/reto-trustworthy-atoms/blob/main/notebooks/01_denoising_y_auditoria.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fznumber/reto-trustworthy-atoms/blob/main/notebooks/01_denoising_y_auditoria.ipynb) |
+| 02 · Team meeting 2026-12-16 (cruce + leaderboard) | [open on GitHub](https://github.com/fznumber/reto-trustworthy-atoms/blob/main/notebooks/02_reunion_16-dic-2026.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fznumber/reto-trustworthy-atoms/blob/main/notebooks/02_reunion_16-dic-2026.ipynb) |
+
+Notes on running them:
+
+- **Notebook 01** requires the challenge starter `atoms_challenge` and the
+  noise-ladder dataset (see the setup cell). Stored outputs are the original
+  Colab run of 2026-12-16, with the corrections documented in the first cell.
+- **Notebook 02** loads the team package from the local `reunion/` folder when
+  opened inside this repository; opened standalone in Colab it falls back to
+  downloading `reunion_reto118.zip` from the team bucket (the presigned link
+  **expires around 2026-12-24** — after that, upload the ZIP from `origen/`
+  manually, as the setup cell suggests).
+- For a reproducible citation, pin the commit instead of `main`
+  (current HEAD: `f9a1d4d`).
+
 ## Reproducing
 
 ```bash

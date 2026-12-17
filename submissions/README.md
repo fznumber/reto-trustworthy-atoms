@@ -15,6 +15,19 @@ in a single submission.
 | 1 | Short video (~2 minutes) explaining approach and results | `video/` | ⏳ pending — to be recorded |
 | 2 | 1–2 page project summary | `document/` | ⏳ pending — to be written |
 | 3 | Publicly accessible link to the final code (specific commit, ZIP or notebook), **including a README** | this repository, root [`README.md`](../README.md) | ✅ ready (pin the commit hash in the form) |
+
+### Direct links (copy-paste for the form)
+
+- **Repository @ pinned commit:**
+  `https://github.com/fznumber/reto-trustworthy-atoms/tree/f9a1d4d`
+- **Notebook 01 — denoising + audit:**
+  `https://github.com/fznumber/reto-trustworthy-atoms/blob/f9a1d4d/notebooks/01_denoising_y_auditoria.ipynb`
+  ([Colab](https://colab.research.google.com/github/fznumber/reto-trustworthy-atoms/blob/main/notebooks/01_denoising_y_auditoria.ipynb))
+- **Notebook 02 — meeting 2026-12-16 (cruce, leaderboard, holes):**
+  `https://github.com/fznumber/reto-trustworthy-atoms/blob/f9a1d4d/notebooks/02_reunion_16-dic-2026.ipynb`
+  ([Colab](https://colab.research.google.com/github/fznumber/reto-trustworthy-atoms/blob/main/notebooks/02_reunion_16-dic-2026.ipynb))
+- **Final method (code that produces the predictions):**
+  `https://github.com/fznumber/reto-trustworthy-atoms/tree/f9a1d4d/reunion/method`
 | 4 | All solutions of the challenge in a single submission | this repository | ✅ |
 
 Submission form fields to fill in (suggested wording):
