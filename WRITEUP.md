@@ -176,6 +176,7 @@ It also changed the framing. We aligned its output to the correct answer, which 
 - **Edit map.** A third network that sees the raw and cleaned images (and, in a later version, compares them with cross-attention) and points at invented and lost columns. Trained only on synthetic images, it never saw BiFeO3, yet on BiFeO3 it flags AtomDuo's invented columns with AUC 0.98–1.00 (our confidence: 0.68–0.81). On the platinum series it does not help (`particle_1`: 0.69–0.72 against 0.72). The rule fixed beforehand required a gain on `particle_1`, so it is not part of the method.
 - **3D training scenes** (relaxed 3D nanoparticles projected to 2D). No change on platinum; on BiFeO3 with noise more faint columns are found, but up to 23 % of erased faint columns are drawn back. Used only for visualisation.
 - **A grid search for faint columns** and a **lattice-regularity check**: small or no gains on the challenge data.
+- **Conformal risk control for the image confidence** (Oscar Contreras Carrasco, `annex/conformal_confidence/`). Built on the official Gaussian baseline: it turns an image ranking into a failure rate with a statistical guarantee on synthetic data (AUROC 0.984 against 0.611 for the official confidence on the synthetic test). Applying it to AtomDuo is future work.
 
 ## 11. What the data show, and what they do not
 **They show**
