@@ -1,0 +1,4 @@
+checkable,flag,images,atoms,correct,fraction_correct
+False,red,2,117,36,0.3076923076923077
+True,green,286,18856,18850,0.9996817988969029
+True,red,69,325,293,0.9015384615384615

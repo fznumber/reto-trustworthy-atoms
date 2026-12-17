@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "dataset": {
+      "dataset": "team-validation-288",
+      "source": "reunion/datos/validacion.npz",
+      "note": "24 scenes x 12 noise levels, held out from training"
+    },
+    "split": "validation",
+    "matching_tolerance_px": 2.0,
+    "prediction_file": "predictions_ours.csv"
+  },
+  "methods": {
+    "participant": {
+      "all_images": {
+        "n_images": 288,
+        "tp": 19179,
+        "fp": 119,
+        "fn": 465,
+        "precision": 0.9938335578816457,
+        "recall": 0.9763286499694563,
+        "f1": 0.9850033382979816,
+        "mean_error_px": 0.3100490318767653
+      },
+      "selective": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.25,
+          "accepted_images": 72,
+          "total_images": 288,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.25,
+          "minimum_f1": 0.8,
+          "n_images": 72,
+          "tp": 4316,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.9963065558633426,
+          "f1": 0.9981498612395929,
+          "mean_error_px": 0.2199808401426595
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "accepted_images": 144,
+          "total_images": 288,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.5,
+          "minimum_f1": 0.8,
+          "n_images": 144,
+          "tp": 8612,
+          "fp": 0,
+          "fn": 37,
+          "precision": 1.0,
+          "recall": 0.9957220487917678,
+          "f1": 0.9978564393719946,
+          "mean_error_px": 0.2579731319923571
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.75,
+          "accepted_images": 216,
+          "total_images": 288,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.75,
+          "minimum_f1": 0.8,
+          "n_images": 216,
+          "tp": 13909,
+          "fp": 0,
+          "fn": 55,
+          "precision": 1.0,
+          "recall": 0.9960613004869665,
+          "f1": 0.9980267642521436,
+          "mean_error_px": 0.28267664348090243
+        },
+        {
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "accepted_images": 288,
+          "total_images": 288,
+          "accepted_failure_rate": 0.010416666666666666,
+          "reliable_yield": 0.9895833333333334,
+          "minimum_f1": 0.8,
+          "n_images": 288,
+          "tp": 19179,
+          "fp": 119,
+          "fn": 465,
+          "precision": 0.9938335578816457,
+          "recall": 0.9763286499694563,
+          "f1": 0.9850033382979816,
+          "mean_error_px": 0.3100490318767653
+        }
+      ]
+    }
+  }
+}
