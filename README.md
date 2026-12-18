@@ -62,7 +62,21 @@ p.checkable             # False: too few electrons to check anything, every atom
 ## Run it
 **Notebook (Google Colab or local).** Open `submission.ipynb` and choose *Run all*. It downloads `method_and_weights.zip` from this repository and the public data, writes the CSV files, scores them with the official evaluator, and draws the tables and the figure. A GPU is optional (about 0.4 s per image on a GPU).
 
-**Command line.** From the repository root, with Python 3.10 or newer:
+**Quick check for the jury (≈5 min, CPU only, small download).** Reproduces the final experimental result, F1 0.964 / 0.210 px, with the official evaluator:
+```bash
+git clone https://github.com/fznumber/reto-trustworthy-atoms.git && cd reto-trustworthy-atoms
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu   # CPU PyTorch; drop the extra index on a GPU machine
+python -m atoms_challenge.cli download
+python -m atoms_challenge.cli prepare --source data/raw/experimental_test_set.pkl --out data/prepared/experimental
+python -m method --data data/prepared/experimental --split test --out outputs/experimental
+python -m atoms_challenge.cli evaluate --data data/prepared/experimental --split test --predictions outputs/experimental/predictions_ours.csv --out outputs/rescored
+```
+`outputs/rescored/summary.json` then shows F1 0.964 and mean error 0.210 px. Checked from a fresh clone on Linux with Python 3.12 and CPU PyTorch: about 3 minutes for the 10 images. Positions differ from `submissions/predictions/` by at most 0.3 px (CPU instead of the GPU used for the final run); the scores are the same.
+
+The repository has no unit-test suite: the check is the official evaluator, run on the frozen predictions as above.
+
+**Command line, synthetic `ladder` data.** The `ladder` download is 1.05 GB. From the repository root, with Python 3.10 or newer:
 ```bash
 pip install -r requirements.txt
 python -m atoms_challenge.cli download --kind ladder --allow-large
