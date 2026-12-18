@@ -12,6 +12,13 @@ Entry of **Team Tilcayos** for challenge 1.18 of the *Machine Learning for Micro
 | [submission.ipynb](submission.ipynb) | The whole entry, start to finish, in one notebook |
 | [submissions/](submissions/) | What the hackathon form asks for |
 
+**Working notebooks (Google Colab).** Much of the work was done in these two notebooks:
+
+| Notebook | What it is |
+|---|---|
+| [Team meeting notebook](https://colab.research.google.com/drive/12bIptzEFvhv_GS0q7Is6lY1BejiuAgpL) (in Spanish, 16 Dec 2026) | The problem and data, our model and which atoms to trust, the model leaderboard, whether cleaning is needed at each noise level, the hybrid loss, texture (lacunarity, fractal dimension), atoms in 3D, when not to believe the network, every improvement tried, and limits and next steps |
+| [Experiments notebook](https://colab.research.google.com/drive/1DWPGETqTStycpIeQV9jmJjqFYfyX5xVp) | Sets up the repository in Colab, runs the offline example and the public experimental images, inspects reliability against coverage, and compares denoising models (including NAFNet) on a customised test |
+
 ## Results at a glance
 `ladder` validation, 1152 synthetic images, same official finder for every input (`validation_results/`):
 
